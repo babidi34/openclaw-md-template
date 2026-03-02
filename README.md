@@ -4,10 +4,12 @@ Template public de fichiers `.md` pour piloter OpenClaw avec une approche **sobr
 
 ## Origine
 
-Ce template implémente les principes discutés dans le document de base (contexte minimal, routage de modèles, heartbeat local, anti-boucles, prompt caching).
-
-Référence d'implémentation initiale :
-- https://gitlab.com/linux-man/lm-infra/-/merge_requests/8
+Ce template implémente les principes du document de base :
+- contexte initial minimal
+- routage de modèles (léger par défaut, escalade ciblée)
+- heartbeat local
+- garde-fous anti-boucles
+- prompt caching sur blocs stables
 
 ## Ce que contient ce repo
 
