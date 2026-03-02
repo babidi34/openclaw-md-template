@@ -11,12 +11,12 @@ Référence d'implémentation initiale :
 
 ## Ce que contient ce repo
 
-- `openclaw/SOUL.md` — ton, style de réponse
-- `openclaw/USER.md` — profil utilisateur et préférences
-- `openclaw/IDENTITY.md` — mission de l’agent
-- `openclaw/AGENTS.md` — règles opérationnelles + optimisation quota
-- `openclaw/BOOTSTRAP.md` — démarrage de session minimal
-- `openclaw/TOOLS.md` — outils et règles d’usage orientées quota
+- `SOUL.md` — ton, style de réponse
+- `USER.md` — profil utilisateur et préférences
+- `IDENTITY.md` — mission de l’agent
+- `AGENTS.md` — règles opérationnelles + optimisation quota
+- `BOOTSTRAP.md` — démarrage de session minimal
+- `TOOLS.md` — outils et règles d’usage orientées quota
 
 ## Avantages
 
