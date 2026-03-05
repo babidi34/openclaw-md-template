@@ -4,43 +4,88 @@ Template public de fichiers `.md` pour piloter OpenClaw avec une approche **sobr
 
 ## Origine
 
-Ce template implémente les principes du document de base :
+Ce repo est basé sur ce guide de référence :
+- https://docs.google.com/document/u/0/d/1ffmZEfT7aenfAz2lkjyHsQIlYRWFpGcM/mobilebasic
+
+Ce template implémente les principes du guide d’optimisation token OpenClaw:
 - contexte initial minimal
 - routage de modèles (léger par défaut, escalade ciblée)
-- heartbeat local
+- heartbeat local (optionnel)
 - garde-fous anti-boucles
 - prompt caching sur blocs stables
+- mémoire quotidienne ciblée
 
-## Ce que contient ce repo
+## Contenu du repo
 
 - `SOUL.md` — ton, style de réponse
 - `USER.md` — profil utilisateur et préférences
 - `IDENTITY.md` — mission de l’agent
-- `AGENTS.md` — règles opérationnelles + optimisation quota
-- `BOOTSTRAP.md` — démarrage de session minimal
-- `TOOLS.md` — outils et règles d’usage orientées quota
+- `AGENTS.md` — règles opérationnelles + quotas + rate limits + budgets
+- `BOOTSTRAP.md` — démarrage de session minimal + checklist
+- `TOOLS.md` — cache, heartbeat, hygiène contexte
+- `openclaw.example.json` — exemple config (routing modèle + heartbeat + cache)
+- `memory/YYYY-MM-DD.template.md` — template mémoire quotidienne
+
+## Ce que tu dois adapter (obligatoire)
+
+### 1) Ton contexte
+- `USER.md` → nom, rôle, timezone, préférences
+- `IDENTITY.md` → mission réelle de l’agent
+- `SOUL.md` → ton de communication
+
+### 2) Tes modèles
+Dans `openclaw.example.json`:
+- `model.primary` = ton modèle léger par défaut
+- alias `sonnet`/`haiku` à adapter à tes providers
+
+### 3) Si tu **n’as pas de modèle local** (Ollama)
+Tu as 2 options:
+
+**Option A (recommandée): désactiver heartbeat local**
+- Supprimer le bloc `heartbeat` de la config
+- Ou mettre `heartbeat` à faible fréquence côté cloud (ex: toutes les 6h)
+
+**Option B: garder heartbeat cloud minimal**
+- réduire fréquence
+- réduire prompt heartbeat
+
+### 4) Budgets et limites
+Dans `AGENTS.md`:
+- adapte budget journalier/mensuel
+- adapte les délais de rate-limit si besoin
+
+## Exemple config
+
+Copie `openclaw.example.json` vers ton fichier de config réel OpenClaw, puis adapte:
+
+```bash
+cp openclaw.example.json ~/.openclaw/openclaw.json
+```
+
+> Chemin exact à ajuster selon ton installation OpenClaw.
+
+## Validation rapide
+
+1. `openclaw status`
+2. Vérifier modèle par défaut = léger
+3. Vérifier règles session initialization appliquées
+4. Vérifier mémoire quotidienne append-only
+5. Vérifier heartbeat (local ou cloud) selon ton setup
 
 ## Avantages
 
 - Réduit la consommation de quota grâce à un contexte initial minimal
-- Améliore la stabilité (anti-boucles, gestion des 429)
+- Améliore la stabilité (anti-boucles, gestion 429)
 - Rend le comportement reproductible entre sessions
 - Facilite le transfert à d'autres équipes/projets
 
-## Inconvénients / limites
+## Limites
 
-- Nécessite une discipline documentaire (mettre à jour sans gonfler les fichiers)
-- Le modèle léger par défaut peut nécessiter des escalades ponctuelles
-- Le heartbeat local demande une brique locale (ex: Ollama) à maintenir
+- Demande une discipline documentaire (fichiers stables courts)
+- Le modèle léger par défaut nécessite parfois escalade explicite
+- Le heartbeat local nécessite une brique locale (si utilisée)
 - Le prompt caching dépend du provider
-
-## Utilisation rapide
-
-1. Fork/clone ce repo
-2. Adapte `USER.md`, `IDENTITY.md`, `SOUL.md`
-3. Garde les docs stables courtes, déporte le volatil ailleurs
-4. Vérifie les règles anti-boucles et la stratégie d'escalade modèle
 
 ---
 
-Si tu veux une variante orientée équipe (multi-agents, conventions de branch naming, SLA interne), tu peux partir de cette base et la spécialiser.
+Si tu veux, je peux te fournir une variante “team” (multi-agents + conventions PR + budget centralisé).
