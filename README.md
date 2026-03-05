@@ -25,6 +25,15 @@ Ce template implémente les principes du guide d’optimisation token OpenClaw:
 - `TOOLS.md` — cache, heartbeat, hygiène contexte
 - `openclaw.example.json` — exemple config (routing modèle + heartbeat + cache)
 - `memory/YYYY-MM-DD.template.md` — template mémoire quotidienne
+- `profiles/profile-low-cost.md` — preset ultra économe
+- `profiles/profile-balanced.md` — preset équilibré coût/qualité
+
+## Démarrage rapide avec profils prêts à l'emploi
+
+- **Low Cost** (maximum économie): `profiles/profile-low-cost.md`
+- **Balanced** (recommandé par défaut): `profiles/profile-balanced.md`
+
+Copie les règles du profil choisi dans ton contexte (`AGENTS.md`/`TOOLS.md`) puis adapte les montants à ton quota.
 
 ## Ce que tu dois adapter (obligatoire)
 
@@ -53,6 +62,16 @@ Tu as 2 options:
 Dans `AGENTS.md`:
 - adapte budget journalier/mensuel
 - adapte les délais de rate-limit si besoin
+
+## Si tu n'as pas X, fais Y
+
+| Si tu n'as pas… | Fais ça |
+|---|---|
+| Modèle local (Ollama) | Désactive le heartbeat local et passe à un heartbeat cloud peu fréquent (3h à 6h) |
+| Prompt caching provider | Garde un contexte initial ultra-court + évite le contenu volatile dans les fichiers stables |
+| Gros quota mensuel | Utilise le profil **Low Cost** + rate limits plus strictes |
+| Temps pour tuner les règles | Pars sur le profil **Balanced** sans custom lourd |
+| Besoin de qualité sur tâches complexes | Escalade ponctuelle vers modèle fort, puis retour au modèle léger |
 
 ## Exemple config
 
